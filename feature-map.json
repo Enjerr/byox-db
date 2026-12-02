@@ -1,0 +1,17 @@
+{
+  "repo": "byox-db",
+  "purpose": "Build-Your-Own-Database: Mini-SQL parser, sorted primary-key index, atomic transactions, WAL recovery, CLI & Studio UI",
+  "verificationCommand": "node scripts/run-guardrails.ts && node --test tests/*.test.ts",
+  "uiRoutes": [
+    { "path": "/", "description": "Database Studio UI", "selectors": ["#tables-list", "#sql-input", "#query-btn"] },
+    { "path": "/api/tables", "description": "Lists tables and row counts", "selectors": [] },
+    { "path": "/api/query", "description": "POST SQL query execution endpoint", "selectors": [] },
+    { "path": "/api/wal", "description": "Inspect committed WAL entries", "selectors": [] }
+  ],
+  "features": [
+    { "id": "db-wal", "name": "Write-Ahead Log Framing & Checksums", "module": "src/core/wal.ts", "entrypoint": "encodeWalRecord", "tests": "tests/wal-recovery.test.ts" },
+    { "id": "db-sql-parser", "name": "Mini-SQL Lexer & AST Parser", "module": "src/core/sql-parser.ts", "entrypoint": "parseSql", "tests": "tests/core.test.ts" },
+    { "id": "db-engine", "name": "Relational Engine, Sorted PK Index & Transactions", "module": "src/core/engine.ts", "entrypoint": "DatabaseEngine", "tests": "tests/core.test.ts" },
+    { "id": "db-file-wal", "name": "Disk-Backed WAL Adapter", "module": "src/adapters/file-wal.ts", "entrypoint": "FileWalStorage", "tests": "tests/wal-recovery.test.ts" }
+  ]
+}

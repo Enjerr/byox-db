@@ -1,0 +1,5 @@
+Follow strict BYOX modular boundaries:
+- src/core/ must remain pure (no node:fs, node:http, adapters, ui, cli).
+- Zero comments (// or /* */) inside src/**/*.ts.
+- No useEffect, explicit any, eval, or hardcoded secrets.
+- Verify changes with `node --test tests/*.test.ts` and `node scripts/run-guardrails.ts`.

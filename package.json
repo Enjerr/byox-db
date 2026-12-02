@@ -1,0 +1,20 @@
+{
+  "name": "byox-db",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Build-Your-Own-Database: Embedded Mini-SQL engine with sorted primary-key index, atomic transactions, WAL recovery, CLI & Studio UI",
+  "scripts": {
+    "test": "node --test tests/*.test.ts",
+    "guardrails": "node scripts/run-guardrails.ts",
+    "verify-ui": "node scripts/run-guardrails.ts",
+    "test:e2e": "npx.cmd playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0",
+    "@typescript-eslint/eslint-plugin": "^8.24.0",
+    "@typescript-eslint/parser": "^8.24.0",
+    "eslint": "^9.20.0",
+    "husky": "^9.1.7",
+    "typescript": "^5.8.0"
+  }
+}
